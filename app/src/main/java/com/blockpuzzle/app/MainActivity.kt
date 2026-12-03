@@ -2,6 +2,7 @@ package com.blockpuzzle.app
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
@@ -41,16 +42,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material.icons.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -247,6 +249,27 @@ fun BlockPuzzleApp() {
         currentScreen = Screen.MENU
     }
 
+    fun shareText(message: String, chooserTitle: String) {
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, message)
+        }
+        context.startActivity(Intent.createChooser(intent, chooserTitle))
+    }
+
+    fun shareApp() {
+        val latestUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest"
+        val msg = "¡Prueba Block Puzzle para Android! Rompecabezas deslizante con escalas 3×3 a 6×6, sonidos ASMR y Modo Oscuro.\nDescárgalo gratis aquí:\n$latestUrl"
+        shareText(msg, "Compartir Block Puzzle")
+    }
+
+    fun shareVictoryResult() {
+        val latestUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest"
+        val recordTag = if (wonNewRecord) " (¡Nuevo récord!)" else ""
+        val msg = "¡Completé Block Puzzle ${selectedScale.label} (${selectedScale.difficulty}) en ${formatTime(elapsedSeconds)} y $moves movimientos!$recordTag\n¿Puedes superarme? Descárgalo aquí:\n$latestUrl"
+        shareText(msg, "Compartir resultado")
+    }
+
     fun checkUpdatesManually() {
         if (checkingUpdate) return
         checkingUpdate = true
@@ -313,6 +336,7 @@ fun BlockPuzzleApp() {
                                 darkMode = !darkMode
                                 prefs.isDarkMode = darkMode
                             },
+                            onShareApp = { shareApp() },
                             onSelectScale = { selectedScale = it },
                             onStartGame = { startNewGame(selectedScale) },
                             onResumeGame = { savedGame?.let { resumeSavedGame(it) } },
@@ -369,6 +393,7 @@ fun BlockPuzzleApp() {
                     moves = moves,
                     elapsedSeconds = elapsedSeconds,
                     isNewRecord = wonNewRecord,
+                    onShareResult = { shareVictoryResult() },
                     onPlayAgain = { startNewGame(selectedScale) },
                     onBackToMenu = {
                         isWon = false
@@ -431,6 +456,7 @@ private fun MainMenuScreen(
     hapticsEnabled: Boolean,
     checkingUpdate: Boolean,
     onToggleDarkMode: () -> Unit,
+    onShareApp: () -> Unit,
     onSelectScale: (BoardScale) -> Unit,
     onStartGame: () -> Unit,
     onResumeGame: () -> Unit,
@@ -446,11 +472,30 @@ private fun MainMenuScreen(
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        // Esquina superior derecha: botón de Modo Claro / Oscuro
+        // Barra superior del menú: Compartir (izquierda) y Modo Claro / Oscuro (derecha)
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
+            Surface(
+                onClick = onShareApp,
+                shape = RoundedCornerShape(16.dp),
+                color = palette.surfaceCard,
+                border = BorderStroke(1.dp, palette.cardBorder),
+                shadowElevation = 2.dp,
+                modifier = Modifier.size(44.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = Icons.Rounded.Share,
+                        contentDescription = "Compartir Block Puzzle",
+                        tint = palette.accent,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+
             Surface(
                 onClick = onToggleDarkMode,
                 shape = RoundedCornerShape(16.dp),
@@ -638,7 +683,7 @@ private fun MainMenuScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 QuickToggleButton(
-                    icon = if (soundEnabled) Icons.Rounded.VolumeUp else Icons.Rounded.VolumeOff,
+                    icon = if (soundEnabled) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
                     label = if (soundEnabled) "ASMR: Sí" else "ASMR: No",
                     active = soundEnabled,
                     onClick = onToggleSound,
@@ -1185,6 +1230,7 @@ private fun VictoryDialog(
     moves: Int,
     elapsedSeconds: Int,
     isNewRecord: Boolean,
+    onShareResult: () -> Unit,
     onPlayAgain: () -> Unit,
     onBackToMenu: () -> Unit
 ) {
@@ -1214,7 +1260,7 @@ private fun VictoryDialog(
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
                     text = "Completaste la escala ${scale.label} (${scale.difficulty})",
@@ -1227,6 +1273,27 @@ private fun VictoryDialog(
                     textAlign = TextAlign.Center,
                     fontSize = 14.sp
                 )
+                Spacer(Modifier.height(2.dp))
+                OutlinedButton(
+                    onClick = onShareResult,
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.6f)),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Share,
+                        contentDescription = null,
+                        tint = palette.accent,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = "Compartir resultado",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = palette.accent
+                    )
+                }
             }
         },
         confirmButton = {

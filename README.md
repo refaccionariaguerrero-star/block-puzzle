@@ -10,3 +10,4 @@ Aplicación nativa para Android (**Kotlin + Jetpack Compose**) del clásico romp
 
 ## Instalación en Android
 Descarga el último archivo **`BlockPuzzle-vX.Y.Z.apk`** desde la sección **Releases** de este repositorio e instálalo en tu celular Android.
+
