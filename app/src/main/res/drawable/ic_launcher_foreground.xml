@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Marco blanco del tablero -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,20 L82,20 Q88,20 88,26 L88,82 Q88,88 82,88 L26,88 Q20,88 20,82 L20,26 Q20,20 26,20 Z" />
+    <!-- Ficha 1 (Rosa pastel) -->
+    <path
+        android:fillColor="#F4B8B8"
+        android:pathData="M31,27 L50,27 Q53,27 53,30 L53,49 Q53,52 50,52 L31,52 Q28,52 28,49 L28,30 Q28,27 31,27 Z" />
+    <!-- Ficha 2 (Lila pastel) -->
+    <path
+        android:fillColor="#B8B5E8"
+        android:pathData="M58,27 L77,27 Q80,27 80,30 L80,49 Q80,52 77,52 L58,52 Q55,52 55,49 L55,30 Q55,27 58,27 Z" />
+    <!-- Ficha 3 (Menta pastel) -->
+    <path
+        android:fillColor="#AEE1E1"
+        android:pathData="M31,56 L50,56 Q53,56 53,59 L53,78 Q53,81 50,81 L31,81 Q28,81 28,78 L28,59 Q28,56 31,56 Z" />
+    <!-- Espacio vacío (gris suave) -->
+    <path
+        android:fillColor="#D5DCE6"
+        android:pathData="M58,56 L77,56 Q80,56 80,59 L80,78 Q80,81 77,81 L58,81 Q55,81 55,78 L55,59 Q55,56 58,56 Z" />
+</vector>
+
