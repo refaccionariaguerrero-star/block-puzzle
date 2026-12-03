@@ -258,15 +258,15 @@ fun BlockPuzzleApp() {
     }
 
     fun shareApp() {
-        val latestUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest"
-        val msg = "¡Prueba Block Puzzle para Android! Rompecabezas deslizante con escalas 3×3 a 6×6, sonidos ASMR y Modo Oscuro.\nDescárgalo gratis aquí:\n$latestUrl"
+        val directApkUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest/download/BlockPuzzle.apk"
+        val msg = "¡Prueba Block Puzzle para Android! Rompecabezas deslizante con escalas 3×3 a 6×6, sonidos ASMR y Modo Oscuro.\nDescarga directa del APK:\n$directApkUrl"
         shareText(msg, "Compartir Block Puzzle")
     }
 
     fun shareVictoryResult() {
-        val latestUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest"
+        val directApkUrl = "https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/releases/latest/download/BlockPuzzle.apk"
         val recordTag = if (wonNewRecord) " (¡Nuevo récord!)" else ""
-        val msg = "¡Completé Block Puzzle ${selectedScale.label} (${selectedScale.difficulty}) en ${formatTime(elapsedSeconds)} y $moves movimientos!$recordTag\n¿Puedes superarme? Descárgalo aquí:\n$latestUrl"
+        val msg = "¡Completé Block Puzzle ${selectedScale.label} (${selectedScale.difficulty}) en ${formatTime(elapsedSeconds)} y $moves movimientos!$recordTag\n¿Puedes superarme? Descarga directa:\n$directApkUrl"
         shareText(msg, "Compartir resultado")
     }
 

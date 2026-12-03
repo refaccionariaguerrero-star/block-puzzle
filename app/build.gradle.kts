@@ -21,8 +21,8 @@ android {
         applicationId = "com.blockpuzzle.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.1.1"
 
         // Repositorio público de GitHub para auto-actualizaciones desde el teléfono
         buildConfigField("String", "GITHUB_OWNER", "\"refaccionariaguerrero-star\"")
